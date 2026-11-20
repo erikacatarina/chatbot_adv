@@ -1,0 +1,15 @@
+NOTA INTERNA – JORNADA DE MOTORISTAS PROFISSIONAIS APÓS A ADI 5322
+
+Autor: Rafael Moura Siqueira
+
+CONTEXTO
+
+O STF, na ADI 5322, declarou inconstitucionais dispositivos da Lei 13.103/2015 (Lei dos Motoristas), entre eles a exclusão do tempo de espera da jornada de trabalho (art. 235-C, § 8º, da CLT) e o fracionamento do descanso.
+
+IMPACTO PARA CLIENTES DO SETOR DE TRANSPORTE
+
+1. Tempo de espera passou a ser computado na jornada e pode gerar horas extras. 2. Valores pagos como "indenização de espera" devem ser abatidos, para evitar pagamento em duplicidade. 3. A tese de modulação de efeitos para fatos anteriores ao julgamento tem tido pouco êxito nas Varas do TRT-2, como se viu no caso da Transportadora Rota Sul (sentença de março de 2025).
+
+RECOMENDAÇÕES PREVENTIVAS
+
+Revisar a política de jornada dos clientes de transporte: registrar separadamente espera, direção e descanso; ajustar escalas para que espera + direção não ultrapassem os limites legais; provisionar contingência para ações em curso.

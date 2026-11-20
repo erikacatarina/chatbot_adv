@@ -1,0 +1,12 @@
+[project]
+name = "assistente-juridico-rag"
+version = "0.1.0"
+description = "Assistente de pesquisa interno com RAG para escritório de advocacia"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.12",
+    "pillow>=10.1",
+    "python-docx>=1.1",
+    "reportlab>=4.0",
+    "requests>=2.31",
+]

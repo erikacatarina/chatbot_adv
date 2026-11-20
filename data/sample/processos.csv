@@ -1,0 +1,7 @@
+﻿id,numero,cliente_id,area,polo,parte_contraria,tribunal,vara,assunto,valor_causa,ano
+P001,9042538-91.2024.8.26.0100,C001,civel,ativo,Fornos Industriais Brasa Forte Ltda.,TJSP,3ª Vara Cível do Foro Central de São Paulo,Rescisão contratual e indenização por vício em equipamento (forno industrial),"R$ 186.400,00",2024
+P002,4408072-32.2024.5.02.0061,C002,trabalhista,passivo,José Ricardo Tavares,TRT-2,61ª Vara do Trabalho de São Paulo,Horas extras e tempo de espera de motorista profissional,"R$ 248.750,00",2024
+P003,9807725-81.2023.5.02.0383,C002,trabalhista,passivo,Antônio Carlos Ribeiro Neto,TRT-2,3ª Vara do Trabalho de Osasco,Acúmulo de função (conferente e operador de empilhadeira),"R$ 92.300,00",2023
+P004,7187926-69.2025.8.26.0053,C003,tributario,ativo,Município de São Paulo,TJSP,5ª Vara da Fazenda Pública da Capital,Anulação de auto de infração de ISS – dedução de materiais na construção civil,"R$ 1.274.890,00",2025
+P005,9790057-20.2023.4.03.6182,C003,tributario,passivo,União (Fazenda Nacional),TRF-3,4ª Vara de Execuções Fiscais de São Paulo,Embargos à execução fiscal de PIS/COFINS – decadência e prescrição,"R$ 863.512,47",2023
+P006,6700828-70.2025.8.26.0002,C004,civel,ativo,Banco Horizonte Digital S.A.,TJSP,2ª Vara do Juizado Especial Cível de Santo Amaro,Inscrição indevida em cadastro de inadimplentes – dano moral,"R$ 30.000,00",2025

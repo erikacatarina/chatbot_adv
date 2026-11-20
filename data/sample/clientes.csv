@@ -1,0 +1,6 @@
+﻿cliente_id,nome,tipo,documento,areas
+C001,Padaria Pão de Ouro Ltda.,PJ,10.433.218/0001-93,civel
+C002,Transportadora Rota Sul S.A.,PJ,19.600.133/0001-27,trabalhista
+C003,Construtora Horizonte Azul Ltda.,PJ,89.083.863/0001-83,tributario
+C004,Maria Aparecida Fontes,PF,794.026.542-32,civel
+C005,TechNova Sistemas Ltda.,PJ,49.593.103/0001-00,contratos

@@ -34,7 +34,7 @@ Também é exigido que o **usuário esteja ativo**.
 
 **Sócio não é exceção:** sócios também precisam de vínculo. Isso respeita barreiras de
 informação (*ethical walls*) em casos de conflito de interesses e evita um "superusuário" que, se
-tiver a conta invadida, expõe tudo. **[VALIDAR com a sócia responsável]**
+tiver a conta invadida, expõe tudo.
 
 ### Por que regras em tabela e não no código
 

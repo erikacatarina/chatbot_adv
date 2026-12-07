@@ -5,9 +5,10 @@
 
 services:
   db:
-    # Versão FIXA (reprodutibilidade). 0.8.2+ corrige a CVE-2026-3172 (HNSW paralelo).
+    # Versão FIXA (reprodutibilidade). 0.8.2+ corrige a CVE-2026-3172 (HNSW paralelo);
+    # 0.8.3+ corrige corrupção de índice no vacuum do HNSW.
     # Ao atualizar, confira a tag mais recente 0.8.x-pg17 no Docker Hub (pgvector/pgvector).
-    image: pgvector/pgvector:0.8.2-pg17
+    image: pgvector/pgvector:0.8.7-pg17
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${DB_NOME:-assistente_juridico}

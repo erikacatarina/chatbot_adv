@@ -26,7 +26,7 @@ from sqlalchemy import Engine, create_engine, make_url, text
 
 RAIZ = Path(__file__).resolve().parents[2]
 SQL_PAPEIS = RAIZ / "infra" / "postgres" / "init" / "01-papeis.sql"
-IMAGEM = "pgvector/pgvector:0.8.2-pg17"
+IMAGEM = "pgvector/pgvector:0.8.7-pg17"
 SENHA_TESTE = "senha-de-teste"
 
 

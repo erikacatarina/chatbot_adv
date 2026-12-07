@@ -1,4 +1,4 @@
-"""Baixa a legislação federal mais atual do site do Planalto e salva como texto limpo.
+"""Baixa a legislação federal principal do site do Planalto e salva como texto limpo.
 
 Uso (a partir da raiz do repositório, com internet):
     python -m scripts.baixar_legislacao            # baixa tudo
@@ -12,7 +12,7 @@ Por que é seguro usar estes textos?
 - Leis não são protegidas por direito autoral (Lei 9.610/1998, art. 8º, IV).
 - Não contêm dados pessoais de clientes.
 
-OBS: a lei muda com o tempo. Por isso o manifesto registra a data do download
+Atenção: a lei muda com o tempo. Por isso o manifesto registra a data do download
 e o hash. Se o hash mudar entre dois downloads, o texto da lei foi atualizado e a
 base precisa ser reindexada.
 """
@@ -36,36 +36,64 @@ BASE = "https://www.planalto.gov.br/ccivil_03"
 
 # sigla -> (nome, área, lista de URLs; tenta em ordem até uma funcionar)
 LEIS: dict[str, tuple[str, str, list[str]]] = {
-    "CF": ("Constituição Federal de 1988", "geral",
-           [f"{BASE}/constituicao/constituicaocompilado.htm", f"{BASE}/constituicao/constituicao.htm"]),
-    "CC": ("Código Civil – Lei 10.406/2002", "civel",
-           [f"{BASE}/leis/2002/l10406compilada.htm", f"{BASE}/leis/2002/l10406.htm"]),
-    "CPC": ("Código de Processo Civil – Lei 13.105/2015", "civel",
-            [f"{BASE}/_ato2015-2018/2015/lei/l13105.htm"]),
-    "CDC": ("Código de Defesa do Consumidor – Lei 8.078/1990", "civel",
-            [f"{BASE}/leis/l8078compilado.htm", f"{BASE}/leis/l8078.htm"]),
-    "JEC": ("Lei dos Juizados Especiais – Lei 9.099/1995", "civel",
-            [f"{BASE}/leis/l9099.htm"]),
-    "CLT": ("Consolidação das Leis do Trabalho – Decreto-Lei 5.452/1943", "trabalhista",
-            [f"{BASE}/decreto-lei/del5452compilado.htm", f"{BASE}/decreto-lei/del5452.htm"]),
-    "LEI_MOTORISTAS": ("Lei dos Motoristas – Lei 13.103/2015", "trabalhista",
-                       [f"{BASE}/_ato2015-2018/2015/lei/l13103.htm"]),
-    "CTN": ("Código Tributário Nacional – Lei 5.172/1966", "tributario",
-            [f"{BASE}/leis/l5172compilado.htm", f"{BASE}/leis/l5172.htm"]),
-    "LEF": ("Lei de Execução Fiscal – Lei 6.830/1980", "tributario",
-            [f"{BASE}/leis/l6830.htm"]),
-    "LC116": ("Lei do ISS – Lei Complementar 116/2003", "tributario",
-              [f"{BASE}/leis/lcp/lcp116.htm"]),
-    "LOCACOES": ("Lei de Locações – Lei 8.245/1991", "contratos",
-                 [f"{BASE}/leis/l8245.htm"]),
-    "LGPD": ("Lei Geral de Proteção de Dados – Lei 13.709/2018", "contratos",
-             [f"{BASE}/_ato2015-2018/2018/lei/l13709compilado.htm",
-              f"{BASE}/_ato2015-2018/2018/lei/l13709.htm"]),
+    "CF": (
+        "Constituição Federal de 1988",
+        "geral",
+        [f"{BASE}/constituicao/constituicaocompilado.htm", f"{BASE}/constituicao/constituicao.htm"],
+    ),
+    "CC": (
+        "Código Civil – Lei 10.406/2002",
+        "civel",
+        [f"{BASE}/leis/2002/l10406compilada.htm", f"{BASE}/leis/2002/l10406.htm"],
+    ),
+    "CPC": (
+        "Código de Processo Civil – Lei 13.105/2015",
+        "civel",
+        [f"{BASE}/_ato2015-2018/2015/lei/l13105.htm"],
+    ),
+    "CDC": (
+        "Código de Defesa do Consumidor – Lei 8.078/1990",
+        "civel",
+        [f"{BASE}/leis/l8078compilado.htm", f"{BASE}/leis/l8078.htm"],
+    ),
+    "JEC": ("Lei dos Juizados Especiais – Lei 9.099/1995", "civel", [f"{BASE}/leis/l9099.htm"]),
+    "CLT": (
+        "Consolidação das Leis do Trabalho – Decreto-Lei 5.452/1943",
+        "trabalhista",
+        [f"{BASE}/decreto-lei/del5452compilado.htm", f"{BASE}/decreto-lei/del5452.htm"],
+    ),
+    "LEI_MOTORISTAS": (
+        "Lei dos Motoristas – Lei 13.103/2015",
+        "trabalhista",
+        [f"{BASE}/_ato2015-2018/2015/lei/l13103.htm"],
+    ),
+    "CTN": (
+        "Código Tributário Nacional – Lei 5.172/1966",
+        "tributario",
+        [f"{BASE}/leis/l5172compilado.htm", f"{BASE}/leis/l5172.htm"],
+    ),
+    "LEF": ("Lei de Execução Fiscal – Lei 6.830/1980", "tributario", [f"{BASE}/leis/l6830.htm"]),
+    "LC116": (
+        "Lei do ISS – Lei Complementar 116/2003",
+        "tributario",
+        [f"{BASE}/leis/lcp/lcp116.htm"],
+    ),
+    "LOCACOES": ("Lei de Locações – Lei 8.245/1991", "contratos", [f"{BASE}/leis/l8245.htm"]),
+    "LGPD": (
+        "Lei Geral de Proteção de Dados – Lei 13.709/2018",
+        "contratos",
+        [
+            f"{BASE}/_ato2015-2018/2018/lei/l13709compilado.htm",
+            f"{BASE}/_ato2015-2018/2018/lei/l13709.htm",
+        ],
+    ),
 }
 
 CABECALHOS = {
     # alguns sites recusam pedidos sem cara de navegador
-    "User-Agent": "Mozilla/5.0 (projeto educacional de RAG juridico; download pontual de legislacao)",
+    "User-Agent": (
+        "Mozilla/5.0 (projeto educacional de RAG juridico; download pontual de legislacao)"
+    ),
 }
 
 
@@ -123,7 +151,10 @@ def main(siglas: list[str]) -> None:
         destino = SAIDA / f"{sigla}.txt"
         destino.write_text(texto, encoding="utf-8")
         manifesto[sigla] = {
-            "sigla": sigla, "nome": nome, "area": area, "url": url,
+            "sigla": sigla,
+            "nome": nome,
+            "area": area,
+            "url": url,
             "arquivo": destino.name,
             "data_download": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
             "caracteres": len(texto),

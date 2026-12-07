@@ -1,0 +1,11 @@
+# Normaliza fins de linha. Scripts executados dentro do container Linux PRECISAM de LF,
+# mesmo quando o repositório é clonado no Windows.
+* text=auto
+*.sh text eol=lf
+*.sql text eol=lf
+# Arquivos binários de dados fictícios: nunca converter.
+*.pdf binary
+*.docx binary
+# Dados fictícios e legislação: o SHA-256 do manifesto depende dos bytes exatos.
+# -text = o Git nunca converte fins de linha nesses arquivos.
+data/** -text

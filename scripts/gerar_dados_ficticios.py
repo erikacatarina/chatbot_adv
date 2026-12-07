@@ -64,7 +64,9 @@ def main() -> None:
             renderizar.gerar_txt(doc, destino)
 
         processo = cat["processos"].get(doc.processo_id)
-        linha = {k: v for k, v in asdict(doc).items() if k not in {"texto", "nome_arquivo", "hifenizar"}}
+        linha = {
+            k: v for k, v in asdict(doc).items() if k not in {"texto", "nome_arquivo", "hifenizar"}
+        }
         linha["cabecalho_repetido"] = bool(doc.cabecalho) and doc.formato in {"pdf", "docx"}
         linha["hifenizado"] = doc.hifenizar and doc.formato == "pdf"
         linha["numero_processo"] = processo.numero if processo else ""
@@ -77,8 +79,13 @@ def main() -> None:
     escrever_csv(
         SAIDA / "clientes.csv",
         [
-            {"cliente_id": c.id, "nome": c.nome, "tipo": c.tipo, "documento": c.documento,
-             "areas": ";".join(c.areas)}
+            {
+                "cliente_id": c.id,
+                "nome": c.nome,
+                "tipo": c.tipo,
+                "documento": c.documento,
+                "areas": ";".join(c.areas),
+            }
             for c in cat["clientes"].values()
         ],
     )

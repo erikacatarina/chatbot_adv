@@ -11,10 +11,10 @@ uv run python -m scripts.gerar_dados_ficticios   # cria data/sample/ (offline, ~
 uv run python -m scripts.baixar_legislacao       # baixa data/legislacao/ (precisa de internet)
 ```
 
-O gerador é **determinístico** (semente fixa = 42): rodar de novo produz arquivos idênticos,
+O gerador é **determinístico** (seed = 42): rodar de novo produz arquivos idênticos,
 com o mesmo hash SHA-256.
 
-## `data/sample/` – escritório fictício "Andrade Vieira Advogados Associados"
+## `data/sample/` – escritório fictício "Santa Catarina Advogados Associados"
 
 | Arquivo | Conteúdo |
 |---|---|
@@ -36,7 +36,7 @@ com o mesmo hash SHA-256.
 
 ### Níveis de sigilo
 
-- `interno` – qualquer integrante do escritório (sócio, advogado, estagiário)
+- `interno` – qualquer perfil com vínculo no cliente/processo (documentos sem cliente: todos)
 - `restrito` – sócios e advogados com permissão no cliente/processo
 - `confidencial` – sócios e advogados da equipe do processo; estagiário nunca
 
@@ -58,6 +58,9 @@ para que as perguntas de avaliação possam conferir as respostas com a legisla�
 ## `data/legislacao/` – legislação federal (Planalto)
 
 CF, CC, CPC, CDC, Lei 9.099 (JEC), CLT, Lei 13.103 (motoristas), CTN, Lei 6.830 (LEF),
-LC 116 (ISS), Lei 8.245 (locações) e LGPD. Os trechos revogados (texto riscado no site) são
-removidos. O `manifesto_legislacao.csv` registra URL, data do download e hash: se o hash mudar
+LC 116 (ISS), Lei 8.245 (locações) e LGPD. 
+
+Os trechos revogados (texto riscado no site) são removidos. 
+
+O `manifesto_legislacao.csv` registra URL, data do download e hash: se o hash mudar
 num novo download, a lei foi alterada e precisa ser reindexada.

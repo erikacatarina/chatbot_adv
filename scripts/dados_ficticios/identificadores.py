@@ -16,7 +16,7 @@ import random
 def _dv_cpf(digitos: list[int]) -> int:
     """Calcula um dígito verificador de CPF (regra do módulo 11)."""
     peso_inicial = len(digitos) + 1
-    soma = sum(d * p for d, p in zip(digitos, range(peso_inicial, 1, -1)))
+    soma = sum(d * p for d, p in zip(digitos, range(peso_inicial, 1, -1), strict=True))
     resto = soma % 11
     return 0 if resto < 2 else 11 - resto
 
@@ -32,8 +32,8 @@ def gerar_cpf(rng: random.Random) -> str:
 
 def _dv_cnpj(digitos: list[int]) -> int:
     """Calcula um dígito verificador de CNPJ."""
-    pesos = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2][-len(digitos):]
-    resto = sum(d * p for d, p in zip(digitos, pesos)) % 11
+    pesos = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2][-len(digitos) :]
+    resto = sum(d * p for d, p in zip(digitos, pesos, strict=True)) % 11
     return 0 if resto < 2 else 11 - resto
 
 

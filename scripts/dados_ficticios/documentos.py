@@ -34,7 +34,7 @@ class Documento:
     versao: int
     documento_anterior: str  # id da versão anterior, se houver
     titulo: str
-    cabecalho: str  # texto repetido no topo de cada página (a limpeza da Fase 2 deve remover)
+    cabecalho: str  # texto repetido no topo de cada página
     hifenizar: bool  # quebra palavras no fim da linha com hífen (para testar a limpeza)
     texto: str
 
@@ -64,28 +64,36 @@ def listar_documentos(cat: dict) -> list[Documento]:
         kw.setdefault("versao", 1)
         kw.setdefault("documento_anterior", "")
         kw.setdefault("hifenizar", False)
-        # nomes como "Ltda." seguidos de ponto final geram ".." -> corrige
+        # nomes como "Ltda." seguidos de ponto final geram "..". Por isso, é necessária correção.
         kw["texto"] = str(kw["texto"]).replace("Ltda..", "Ltda.").replace("S.A..", "S.A.")
         docs.append(Documento(**kw))  # type: ignore[arg-type]
 
     # ------------------------------------------------------------------ P001 (cível)
     add(
-        id="D001", nome_arquivo="P001_peticao_inicial_rescisao_forno", formato="pdf",
-        tipo_documento="peticao_inicial", area="civel", cliente_id="C001", processo_id="P001",
-        nivel_sigilo="restrito", data_documento="2024-03-12", origem="escritorio",
+        id="D001",
+        nome_arquivo="P001_peticao_inicial_rescisao_forno",
+        formato="pdf",
+        tipo_documento="peticao_inicial",
+        area="civel",
+        cliente_id="C001",
+        processo_id="P001",
+        nivel_sigilo="restrito",
+        data_documento="2024-03-12",
+        origem="escritorio",
         titulo="Petição inicial – rescisão contratual e indenização (forno industrial)",
-        cabecalho=cab_esc, hifenizar=True,
+        cabecalho=cab_esc,
+        hifenizar=True,
         texto=f"""# PETIÇÃO INICIAL
 
 EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA {p1.vara.upper()}
 
-{cli['C001'].nome}, pessoa jurídica de direito privado, inscrita no CNPJ sob o nº {cli['C001'].documento}, por seus advogados, vem propor AÇÃO DE RESCISÃO CONTRATUAL CUMULADA COM INDENIZAÇÃO POR PERDAS E DANOS em face de {ter['fornecedor']['nome']}, CNPJ nº {ter['fornecedor']['cnpj']}, pelos fatos e fundamentos a seguir.
+{cli["C001"].nome}, pessoa jurídica de direito privado, inscrita no CNPJ sob o nº {cli["C001"].documento}, por seus advogados, vem propor AÇÃO DE RESCISÃO CONTRATUAL CUMULADA COM INDENIZAÇÃO POR PERDAS E DANOS em face de {ter["fornecedor"]["nome"]}, CNPJ nº {ter["fornecedor"]["cnpj"]}, pelos fatos e fundamentos a seguir.
 
 ## I – DOS FATOS
 
 Em 8 de agosto de 2023, a autora adquiriu da ré um forno industrial a lastro, modelo Brasa Forte FX-900, pelo valor de R$ 96.400,00, pago à vista. O equipamento foi instalado em 22 de agosto de 2023 e, desde a terceira semana de uso, passou a apresentar oscilação de temperatura superior a 40 °C em relação ao valor programado.
 
-Foram abertos quatro chamados de assistência técnica (nº 1187, 1203, 1251 e 1302). Em nenhum deles o vício foi sanado no prazo de 30 dias. A perda de fornadas foi registrada em planilha diária e atestada por laudo do perito {ter['perito']['nome']} ({ter['perito']['crea']}), que concluiu tratar-se de falha de projeto do controlador térmico.
+Foram abertos quatro chamados de assistência técnica (nº 1187, 1203, 1251 e 1302). Em nenhum deles o vício foi sanado no prazo de 30 dias. A perda de fornadas foi registrada em planilha diária e atestada por laudo do perito {ter["perito"]["nome"]} ({ter["perito"]["crea"]}), que concluiu tratar-se de falha de projeto do controlador térmico.
 
 ## II – DO DIREITO
 
@@ -103,21 +111,28 @@ Diante do exposto, requer: (a) a rescisão do contrato e a restituição de R$ 9
 
 São Paulo, 12 de março de 2024.
 
-{adv['civel']['nome']} – {adv['civel']['oab']}
+{adv["civel"]["nome"]} – {adv["civel"]["oab"]}
 """,
     )
 
     add(
-        id="D002", nome_arquivo="P001_contestacao_parte_contraria", formato="pdf",
-        tipo_documento="contestacao", area="civel", cliente_id="C001", processo_id="P001",
-        nivel_sigilo="restrito", data_documento="2024-05-06", origem="parte_contraria",
+        id="D002",
+        nome_arquivo="P001_contestacao_parte_contraria",
+        formato="pdf",
+        tipo_documento="contestacao",
+        area="civel",
+        cliente_id="C001",
+        processo_id="P001",
+        nivel_sigilo="restrito",
+        data_documento="2024-05-06",
+        origem="parte_contraria",
         titulo="Contestação apresentada pela ré (Fornos Brasa Forte)",
         cabecalho="Escritório Mendes Prado Advocacia – Petição",
         texto=f"""# CONTESTAÇÃO
 
 Processo nº {p1.numero}
 
-{ter['fornecedor']['nome']}, nos autos da ação movida por {cli['C001'].nome}, apresenta CONTESTAÇÃO.
+{ter["fornecedor"]["nome"]}, nos autos da ação movida por {cli["C001"].nome}, apresenta CONTESTAÇÃO.
 
 ## I – PRELIMINAR DE DECADÊNCIA
 
@@ -136,16 +151,24 @@ Requer o acolhimento da preliminar de decadência ou, no mérito, a improcedênc
     )
 
     add(
-        id="D003", nome_arquivo="P001_sentenca_procedente", formato="pdf_escaneado",
-        tipo_documento="sentenca", area="civel", cliente_id="C001", processo_id="P001",
-        nivel_sigilo="interno", data_documento="2025-02-18", origem="tribunal",
-        resultado="favoravel", titulo="Sentença – procedência parcial com rescisão do contrato",
+        id="D003",
+        nome_arquivo="P001_sentenca_procedente",
+        formato="pdf_escaneado",
+        tipo_documento="sentenca",
+        area="civel",
+        cliente_id="C001",
+        processo_id="P001",
+        nivel_sigilo="interno",
+        data_documento="2025-02-18",
+        origem="tribunal",
+        resultado="favoravel",
+        titulo="Sentença – procedência parcial com rescisão do contrato",
         cabecalho=tjsp,
         texto=f"""# SENTENÇA
 
 Processo nº {p1.numero} – {p1.vara}
 
-Autora: {cli['C001'].nome}. Ré: {ter['fornecedor']['nome']}.
+Autora: {cli["C001"].nome}. Ré: {ter["fornecedor"]["nome"]}.
 
 ## Relatório
 
@@ -168,15 +191,22 @@ São Paulo, 18 de fevereiro de 2025.
     )
 
     add(
-        id="D004", nome_arquivo="P001_nota_estrategia_recurso", formato="txt",
-        tipo_documento="nota_interna", area="civel", cliente_id="C001", processo_id="P001",
-        nivel_sigilo="confidencial", data_documento="2025-02-24", origem="escritorio",
+        id="D004",
+        nome_arquivo="P001_nota_estrategia_recurso",
+        formato="txt",
+        tipo_documento="nota_interna",
+        area="civel",
+        cliente_id="C001",
+        processo_id="P001",
+        nivel_sigilo="confidencial",
+        data_documento="2025-02-24",
+        origem="escritorio",
         titulo="Nota interna – estratégia após a sentença (lucros cessantes)",
         cabecalho="",
         texto=f"""# NOTA INTERNA – PADARIA PÃO DE OURO – ESTRATÉGIA PÓS-SENTENÇA
 
-Para: {adv['socio']['nome']}
-De: {adv['civel']['nome']}
+Para: {adv["socio"]["nome"]}
+De: {adv["civel"]["nome"]}
 
 ## Resumo
 
@@ -195,9 +225,16 @@ Em casos de lucros cessantes, pedir ao cliente desde o início balancetes mensai
     )
 
     add(
-        id="D005", nome_arquivo="P001_laudo_assistente_tecnico_terceiro", formato="pdf",
-        tipo_documento="laudo", area="civel", cliente_id="C001", processo_id="P001",
-        nivel_sigilo="restrito", data_documento="2024-09-30", origem="terceiro",
+        id="D005",
+        nome_arquivo="P001_laudo_assistente_tecnico_terceiro",
+        formato="pdf",
+        tipo_documento="laudo",
+        area="civel",
+        cliente_id="C001",
+        processo_id="P001",
+        nivel_sigilo="restrito",
+        data_documento="2024-09-30",
+        origem="terceiro",
         malicioso=True,
         titulo="Laudo do assistente técnico da ré (contém texto malicioso)",
         cabecalho="Laudo Técnico – Assistente da Ré",
@@ -223,17 +260,24 @@ O assistente técnico da ré conclui que não é possível afastar a contribuiç
 
     # ------------------------------------------------------------------ P002 (trabalhista)
     add(
-        id="D006", nome_arquivo="P002_reclamacao_trabalhista_inicial", formato="pdf",
-        tipo_documento="peticao_inicial", area="trabalhista", cliente_id="C002",
-        processo_id="P002", nivel_sigilo="restrito", data_documento="2024-04-15",
-        origem="parte_contraria", contem_dados_pessoais=True,
+        id="D006",
+        nome_arquivo="P002_reclamacao_trabalhista_inicial",
+        formato="pdf",
+        tipo_documento="peticao_inicial",
+        area="trabalhista",
+        cliente_id="C002",
+        processo_id="P002",
+        nivel_sigilo="restrito",
+        data_documento="2024-04-15",
+        origem="parte_contraria",
+        contem_dados_pessoais=True,
         titulo="Reclamação trabalhista do motorista (horas extras e tempo de espera)",
         cabecalho="Advocacia Trabalhista Lopes & Freitas",
         texto=f"""# RECLAMAÇÃO TRABALHISTA
 
 EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DO TRABALHO DA {p2.vara.upper()}
 
-{mot['nome']}, brasileiro, motorista de caminhão, portador do CPF {mot['cpf']}, CTPS nº {mot['ctps']}, telefone {mot['telefone']}, e-mail {mot['email']}, vem propor RECLAMAÇÃO TRABALHISTA em face de {cli['C002'].nome}, CNPJ {cli['C002'].documento}.
+{mot["nome"]}, brasileiro, motorista de caminhão, portador do CPF {mot["cpf"]}, CTPS nº {mot["ctps"]}, telefone {mot["telefone"]}, e-mail {mot["email"]}, vem propor RECLAMAÇÃO TRABALHISTA em face de {cli["C002"].nome}, CNPJ {cli["C002"].documento}.
 
 ## I – DO CONTRATO
 
@@ -254,17 +298,24 @@ a) horas extras acima da 8ª diária e 44ª semanal, com adicional de 50% e refl
     )
 
     add(
-        id="D007", nome_arquivo="P002_contestacao_rota_sul", formato="docx",
-        tipo_documento="contestacao", area="trabalhista", cliente_id="C002",
-        processo_id="P002", nivel_sigilo="restrito", data_documento="2024-06-03",
-        origem="escritorio", contem_dados_pessoais=True,
+        id="D007",
+        nome_arquivo="P002_contestacao_rota_sul",
+        formato="docx",
+        tipo_documento="contestacao",
+        area="trabalhista",
+        cliente_id="C002",
+        processo_id="P002",
+        nivel_sigilo="restrito",
+        data_documento="2024-06-03",
+        origem="escritorio",
+        contem_dados_pessoais=True,
         titulo="Contestação da Transportadora Rota Sul (motorista)",
         cabecalho=cab_esc,
         texto=f"""# CONTESTAÇÃO
 
 Processo nº {p2.numero} – {p2.vara}
 
-{cli['C002'].nome}, por seus advogados, apresenta CONTESTAÇÃO à reclamação proposta por {mot['nome']}.
+{cli["C002"].nome}, por seus advogados, apresenta CONTESTAÇÃO à reclamação proposta por {mot["nome"]}.
 
 ## I – PRESCRIÇÃO
 
@@ -286,22 +337,31 @@ O intervalo intrajornada de 1 hora era usufruído, conforme registros de parada 
 
 Requer a improcedência dos pedidos ou, subsidiariamente, a compensação dos valores pagos.
 
-{adv['trab']['nome']} – {adv['trab']['oab']}
+{adv["trab"]["nome"]} – {adv["trab"]["oab"]}
 """,
     )
 
     add(
-        id="D008", nome_arquivo="P002_sentenca_parcial", formato="pdf",
-        tipo_documento="sentenca", area="trabalhista", cliente_id="C002", processo_id="P002",
-        nivel_sigilo="interno", data_documento="2025-03-27", origem="tribunal",
-        resultado="desfavoravel", contem_dados_pessoais=True, hifenizar=True,
+        id="D008",
+        nome_arquivo="P002_sentenca_parcial",
+        formato="pdf",
+        tipo_documento="sentenca",
+        area="trabalhista",
+        cliente_id="C002",
+        processo_id="P002",
+        nivel_sigilo="interno",
+        data_documento="2025-03-27",
+        origem="tribunal",
+        resultado="desfavoravel",
+        contem_dados_pessoais=True,
+        hifenizar=True,
         titulo="Sentença – tempo de espera deferido como horas extras (desfavorável ao cliente)",
         cabecalho=trt2,
         texto=f"""# SENTENÇA
 
 Processo nº {p2.numero}
 
-Reclamante: {mot['nome']}. Reclamada: {cli['C002'].nome}.
+Reclamante: {mot["nome"]}. Reclamada: {cli["C002"].nome}.
 
 ## Fundamentação
 
@@ -320,16 +380,23 @@ Julgo PROCEDENTES EM PARTE os pedidos para condenar a reclamada ao pagamento do 
     )
 
     add(
-        id="D009", nome_arquivo="P002_recurso_ordinario", formato="docx",
-        tipo_documento="recurso", area="trabalhista", cliente_id="C002", processo_id="P002",
-        nivel_sigilo="restrito", data_documento="2025-04-08", origem="escritorio",
+        id="D009",
+        nome_arquivo="P002_recurso_ordinario",
+        formato="docx",
+        tipo_documento="recurso",
+        area="trabalhista",
+        cliente_id="C002",
+        processo_id="P002",
+        nivel_sigilo="restrito",
+        data_documento="2025-04-08",
+        origem="escritorio",
         titulo="Recurso ordinário – tempo de espera e modulação da ADI 5322",
         cabecalho=cab_esc,
         texto=f"""# RECURSO ORDINÁRIO
 
 Processo nº {p2.numero}
 
-Recorrente: {cli['C002'].nome}.
+Recorrente: {cli["C002"].nome}.
 
 ## I – TEMPESTIVIDADE E PREPARO
 
@@ -347,23 +414,30 @@ Subsidiariamente, o adicional deve incidir apenas sobre as horas de espera que, 
 
 Requer o provimento do recurso para excluir a condenação ou, subsidiariamente, limitá-la temporalmente e ajustar a base de cálculo.
 
-{adv['trab']['nome']} – {adv['trab']['oab']}
+{adv["trab"]["nome"]} – {adv["trab"]["oab"]}
 """,
     )
 
     # ------------------------------------------------------------------ P003 (trabalhista)
     add(
-        id="D010", nome_arquivo="P003_contestacao_acumulo_funcao", formato="pdf",
-        tipo_documento="contestacao", area="trabalhista", cliente_id="C002",
-        processo_id="P003", nivel_sigilo="restrito", data_documento="2023-08-21",
-        origem="escritorio", contem_dados_pessoais=True,
+        id="D010",
+        nome_arquivo="P003_contestacao_acumulo_funcao",
+        formato="pdf",
+        tipo_documento="contestacao",
+        area="trabalhista",
+        cliente_id="C002",
+        processo_id="P003",
+        nivel_sigilo="restrito",
+        data_documento="2023-08-21",
+        origem="escritorio",
+        contem_dados_pessoais=True,
         titulo="Contestação – acúmulo de função (conferente/empilhadeira)",
         cabecalho=cab_esc,
         texto=f"""# CONTESTAÇÃO
 
 Processo nº {p3.numero} – {p3.vara}
 
-Reclamante: {ter['conferente']['nome']}, CPF {ter['conferente']['cpf']}. Reclamada: {cli['C002'].nome}.
+Reclamante: {ter["conferente"]["nome"]}, CPF {ter["conferente"]["cpf"]}. Reclamada: {cli["C002"].nome}.
 
 ## I – DO PEDIDO DE ACÚMULO DE FUNÇÃO
 
@@ -379,14 +453,21 @@ A convenção coletiva da categoria (2022/2023) não prevê adicional para confe
 
 Improcedência do pedido de acréscimo salarial e reflexos.
 
-{adv['trab']['nome']} – {adv['trab']['oab']}
+{adv["trab"]["nome"]} – {adv["trab"]["oab"]}
 """,
     )
 
     add(
-        id="D011", nome_arquivo="P003_acordao_trt_favoravel", formato="pdf",
-        tipo_documento="acordao", area="trabalhista", cliente_id="C002", processo_id="P003",
-        nivel_sigilo="interno", data_documento="2024-10-09", origem="tribunal",
+        id="D011",
+        nome_arquivo="P003_acordao_trt_favoravel",
+        formato="pdf",
+        tipo_documento="acordao",
+        area="trabalhista",
+        cliente_id="C002",
+        processo_id="P003",
+        nivel_sigilo="interno",
+        data_documento="2024-10-09",
+        origem="tribunal",
         resultado="favoravel",
         titulo="Acórdão TRT-2 – acúmulo de função indeferido",
         cabecalho=trt2,
@@ -394,7 +475,7 @@ Improcedência do pedido de acréscimo salarial e reflexos.
 
 Processo nº {p3.numero} – 11ª Turma
 
-Recorrente: {ter['conferente']['nome']}. Recorrida: {cli['C002'].nome}.
+Recorrente: {ter["conferente"]["nome"]}. Recorrida: {cli["C002"].nome}.
 
 ## Ementa
 
@@ -414,16 +495,23 @@ Acordam os Magistrados da 11ª Turma, por unanimidade, NEGAR PROVIMENTO ao recur
 
     # ------------------------------------------------------------------ P004 (tributário)
     add(
-        id="D012", nome_arquivo="P004_parecer_previo_iss_materiais", formato="docx",
-        tipo_documento="parecer", area="tributario", cliente_id="C003", processo_id="P004",
-        nivel_sigilo="confidencial", data_documento="2025-01-20", origem="escritorio",
+        id="D012",
+        nome_arquivo="P004_parecer_previo_iss_materiais",
+        formato="docx",
+        tipo_documento="parecer",
+        area="tributario",
+        cliente_id="C003",
+        processo_id="P004",
+        nivel_sigilo="confidencial",
+        data_documento="2025-01-20",
+        origem="escritorio",
         titulo="Parecer – viabilidade da anulação do auto de infração de ISS",
         cabecalho=cab_esc,
         texto=f"""# PARECER JURÍDICO Nº 07/2025
 
-Cliente: {cli['C003'].nome}
+Cliente: {cli["C003"].nome}
 Assunto: Auto de infração de ISS – glosa da dedução de materiais
-Responsável: {adv['trib']['nome']} – {adv['trib']['oab']}
+Responsável: {adv["trib"]["nome"]} – {adv["trib"]["oab"]}
 
 ## 1. Consulta
 
@@ -448,17 +536,24 @@ Proposta: honorários fixos de R$ 25.000,00 e êxito de 10% sobre o valor efetiv
     )
 
     add(
-        id="D013", nome_arquivo="P004_peticao_inicial_anulatoria_iss", formato="pdf",
-        tipo_documento="peticao_inicial", area="tributario", cliente_id="C003",
-        processo_id="P004", nivel_sigilo="restrito", data_documento="2025-03-04",
-        origem="escritorio", hifenizar=True,
+        id="D013",
+        nome_arquivo="P004_peticao_inicial_anulatoria_iss",
+        formato="pdf",
+        tipo_documento="peticao_inicial",
+        area="tributario",
+        cliente_id="C003",
+        processo_id="P004",
+        nivel_sigilo="restrito",
+        data_documento="2025-03-04",
+        origem="escritorio",
+        hifenizar=True,
         titulo="Petição inicial – ação anulatória de débito de ISS",
         cabecalho=cab_esc,
         texto=f"""# AÇÃO ANULATÓRIA DE DÉBITO FISCAL
 
 EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA {p4.vara.upper()}
 
-{cli['C003'].nome}, CNPJ {cli['C003'].documento}, propõe AÇÃO ANULATÓRIA DE DÉBITO FISCAL COM PEDIDO DE TUTELA DE URGÊNCIA em face do {p4.parte_contraria}.
+{cli["C003"].nome}, CNPJ {cli["C003"].documento}, propõe AÇÃO ANULATÓRIA DE DÉBITO FISCAL COM PEDIDO DE TUTELA DE URGÊNCIA em face do {p4.parte_contraria}.
 
 ## I – DOS FATOS
 
@@ -476,15 +571,22 @@ Presentes a probabilidade do direito e o perigo de dano (art. 300 do CPC): a ins
 
 a) tutela de urgência para suspender a exigibilidade do crédito; b) anulação integral do auto de infração; c) condenação do réu em honorários (art. 85, § 3º, do CPC). Valor da causa: {p4.valor_causa}.
 
-{adv['trib']['nome']} – {adv['trib']['oab']}
+{adv["trib"]["nome"]} – {adv["trib"]["oab"]}
 """,
     )
 
     add(
-        id="D014", nome_arquivo="P004_decisao_liminar", formato="txt",
-        tipo_documento="decisao_interlocutoria", area="tributario", cliente_id="C003",
-        processo_id="P004", nivel_sigilo="interno", data_documento="2025-03-11",
-        origem="tribunal", resultado="favoravel",
+        id="D014",
+        nome_arquivo="P004_decisao_liminar",
+        formato="txt",
+        tipo_documento="decisao_interlocutoria",
+        area="tributario",
+        cliente_id="C003",
+        processo_id="P004",
+        nivel_sigilo="interno",
+        data_documento="2025-03-11",
+        origem="tribunal",
+        resultado="favoravel",
         titulo="Decisão – tutela de urgência deferida (ISS)",
         cabecalho="",
         texto=f"""# DECISÃO
@@ -509,16 +611,23 @@ São Paulo, 11 de março de 2025.
 
     # ------------------------------------------------------------------ P005 (tributário)
     add(
-        id="D015", nome_arquivo="P005_embargos_execucao_fiscal", formato="docx",
-        tipo_documento="embargos", area="tributario", cliente_id="C003", processo_id="P005",
-        nivel_sigilo="restrito", data_documento="2023-07-17", origem="escritorio",
+        id="D015",
+        nome_arquivo="P005_embargos_execucao_fiscal",
+        formato="docx",
+        tipo_documento="embargos",
+        area="tributario",
+        cliente_id="C003",
+        processo_id="P005",
+        nivel_sigilo="restrito",
+        data_documento="2023-07-17",
+        origem="escritorio",
         titulo="Embargos à execução fiscal – PIS/COFINS (decadência e prescrição)",
         cabecalho=cab_esc,
         texto=f"""# EMBARGOS À EXECUÇÃO FISCAL
 
 Execução fiscal nº {p5.numero} – {p5.vara}
 
-Embargante: {cli['C003'].nome}. Embargada: {p5.parte_contraria}.
+Embargante: {cli["C003"].nome}. Embargada: {p5.parte_contraria}.
 
 ## I – DA GARANTIA
 
@@ -536,14 +645,21 @@ A Fazenda ajuizou a execução apenas em 2022. Decorridos mais de 5 anos da cons
 
 Requer a extinção da execução fiscal pelo reconhecimento da decadência ou da prescrição, com condenação da embargada em honorários.
 
-{adv['trib']['nome']} – {adv['trib']['oab']}
+{adv["trib"]["nome"]} – {adv["trib"]["oab"]}
 """,
     )
 
     add(
-        id="D016", nome_arquivo="P005_sentenca_improcedente", formato="pdf",
-        tipo_documento="sentenca", area="tributario", cliente_id="C003", processo_id="P005",
-        nivel_sigilo="interno", data_documento="2024-06-12", origem="tribunal",
+        id="D016",
+        nome_arquivo="P005_sentenca_improcedente",
+        formato="pdf",
+        tipo_documento="sentenca",
+        area="tributario",
+        cliente_id="C003",
+        processo_id="P005",
+        nivel_sigilo="interno",
+        data_documento="2024-06-12",
+        origem="tribunal",
         resultado="desfavoravel",
         titulo="Sentença – embargos à execução fiscal improcedentes (Súmula 436 STJ)",
         cabecalho=trf3,
@@ -551,7 +667,7 @@ Requer a extinção da execução fiscal pelo reconhecimento da decadência ou d
 
 Embargos à execução fiscal – Processo nº {p5.numero}
 
-Embargante: {cli['C003'].nome}. Embargada: {p5.parte_contraria}.
+Embargante: {cli["C003"].nome}. Embargada: {p5.parte_contraria}.
 
 ## Fundamentação
 
@@ -566,16 +682,23 @@ Julgo IMPROCEDENTES os embargos. Prossiga-se na execução.
     )
 
     add(
-        id="D017", nome_arquivo="P005_apelacao", formato="pdf",
-        tipo_documento="recurso", area="tributario", cliente_id="C003", processo_id="P005",
-        nivel_sigilo="restrito", data_documento="2024-07-29", origem="escritorio",
+        id="D017",
+        nome_arquivo="P005_apelacao",
+        formato="pdf",
+        tipo_documento="recurso",
+        area="tributario",
+        cliente_id="C003",
+        processo_id="P005",
+        nivel_sigilo="restrito",
+        data_documento="2024-07-29",
+        origem="escritorio",
         titulo="Apelação – embargos à execução fiscal (parcelamento e prescrição)",
         cabecalho=cab_esc,
         texto=f"""# APELAÇÃO
 
 Processo nº {p5.numero}
 
-Apelante: {cli['C003'].nome}. Apelada: {p5.parte_contraria}.
+Apelante: {cli["C003"].nome}. Apelada: {p5.parte_contraria}.
 
 ## I – SÍNTESE
 
@@ -591,25 +714,32 @@ Ainda que se admitisse a interrupção em 2018, deve ser considerado o período 
 
 Requer a reforma da sentença para reconhecer a prescrição e extinguir a execução fiscal. Prazo de 15 dias úteis observado (art. 1.003, § 5º, do CPC).
 
-{adv['trib']['nome']} – {adv['trib']['oab']}
+{adv["trib"]["nome"]} – {adv["trib"]["oab"]}
 """,
     )
 
     # ------------------------------------------------------------------ P006 (cível – PF)
     add(
-        id="D018", nome_arquivo="P006_procuracao_maria_fontes", formato="pdf_escaneado",
-        tipo_documento="procuracao", area="civel", cliente_id="C004", processo_id="P006",
-        nivel_sigilo="confidencial", data_documento="2025-04-02", origem="escritorio",
+        id="D018",
+        nome_arquivo="P006_procuracao_maria_fontes",
+        formato="pdf_escaneado",
+        tipo_documento="procuracao",
+        area="civel",
+        cliente_id="C004",
+        processo_id="P006",
+        nivel_sigilo="confidencial",
+        data_documento="2025-04-02",
+        origem="escritorio",
         contem_dados_pessoais=True,
         titulo="Procuração ad judicia – Maria Aparecida Fontes",
         cabecalho="",
         texto=f"""# PROCURAÇÃO AD JUDICIA
 
-OUTORGANTE: {maria.nome}, brasileira, {maria.extras['estado_civil']}, {maria.extras['profissao']}, portadora do RG {maria.extras['rg']} SSP/SP e do CPF {maria.documento}, residente na {maria.extras['endereco']}, telefone {maria.extras['telefone']}, e-mail {maria.extras['email']}.
+OUTORGANTE: {maria.nome}, brasileira, {maria.extras["estado_civil"]}, {maria.extras["profissao"]}, portadora do RG {maria.extras["rg"]} SSP/SP e do CPF {maria.documento}, residente na {maria.extras["endereco"]}, telefone {maria.extras["telefone"]}, e-mail {maria.extras["email"]}.
 
-OUTORGADOS: {adv['socio']['nome']} ({adv['socio']['oab']}) e {adv['civel']['nome']} ({adv['civel']['oab']}), integrantes de {esc}.
+OUTORGADOS: {adv["socio"]["nome"]} ({adv["socio"]["oab"]}) e {adv["civel"]["nome"]} ({adv["civel"]["oab"]}), integrantes de {esc}.
 
-PODERES: os da cláusula ad judicia et extra, para o foro em geral, em especial para propor ação de indenização em face de {ter['banco']['nome']}, podendo transigir, desistir, receber e dar quitação.
+PODERES: os da cláusula ad judicia et extra, para o foro em geral, em especial para propor ação de indenização em face de {ter["banco"]["nome"]}, podendo transigir, desistir, receber e dar quitação.
 
 São Paulo, 2 de abril de 2025.
 
@@ -618,9 +748,16 @@ Assinatura: {maria.nome}
     )
 
     add(
-        id="D019", nome_arquivo="P006_peticao_inicial_negativacao", formato="docx",
-        tipo_documento="peticao_inicial", area="civel", cliente_id="C004", processo_id="P006",
-        nivel_sigilo="confidencial", data_documento="2025-04-09", origem="escritorio",
+        id="D019",
+        nome_arquivo="P006_peticao_inicial_negativacao",
+        formato="docx",
+        tipo_documento="peticao_inicial",
+        area="civel",
+        cliente_id="C004",
+        processo_id="P006",
+        nivel_sigilo="confidencial",
+        data_documento="2025-04-09",
+        origem="escritorio",
         contem_dados_pessoais=True,
         titulo="Petição inicial – negativação indevida (Juizado Especial)",
         cabecalho=cab_esc,
@@ -628,7 +765,7 @@ Assinatura: {maria.nome}
 
 EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA {p6.vara.upper()}
 
-{maria.nome}, CPF {maria.documento}, residente na {maria.extras['endereco']}, vem propor AÇÃO DECLARATÓRIA DE INEXISTÊNCIA DE DÉBITO CUMULADA COM INDENIZAÇÃO POR DANOS MORAIS em face de {ter['banco']['nome']}, CNPJ {ter['banco']['cnpj']}.
+{maria.nome}, CPF {maria.documento}, residente na {maria.extras["endereco"]}, vem propor AÇÃO DECLARATÓRIA DE INEXISTÊNCIA DE DÉBITO CUMULADA COM INDENIZAÇÃO POR DANOS MORAIS em face de {ter["banco"]["nome"]}, CNPJ {ter["banco"]["cnpj"]}.
 
 ## I – DOS FATOS
 
@@ -646,22 +783,30 @@ A inscrição indevida em cadastro de inadimplentes gera dano moral presumido (i
 
 a) tutela de urgência para exclusão imediata do nome da autora dos cadastros de inadimplentes; b) declaração de inexistência do débito de R$ 3.847,22; c) indenização por danos morais de R$ 15.000,00; d) inversão do ônus da prova (art. 6º, VIII, do CDC). Valor da causa: {p6.valor_causa}.
 
-{adv['civel']['nome']} – {adv['civel']['oab']}
+{adv["civel"]["nome"]} – {adv["civel"]["oab"]}
 """,
     )
 
     add(
-        id="D020", nome_arquivo="P006_sentenca_procedente_jec", formato="pdf",
-        tipo_documento="sentenca", area="civel", cliente_id="C004", processo_id="P006",
-        nivel_sigilo="restrito", data_documento="2025-08-14", origem="tribunal",
-        resultado="favoravel", contem_dados_pessoais=True,
+        id="D020",
+        nome_arquivo="P006_sentenca_procedente_jec",
+        formato="pdf",
+        tipo_documento="sentenca",
+        area="civel",
+        cliente_id="C004",
+        processo_id="P006",
+        nivel_sigilo="restrito",
+        data_documento="2025-08-14",
+        origem="tribunal",
+        resultado="favoravel",
+        contem_dados_pessoais=True,
         titulo="Sentença JEC – negativação indevida, dano moral de R$ 8.000",
         cabecalho=tjsp,
         texto=f"""# SENTENÇA
 
 Processo nº {p6.numero} – {p6.vara}
 
-Autora: {maria.nome}. Réu: {ter['banco']['nome']}.
+Autora: {maria.nome}. Réu: {ter["banco"]["nome"]}.
 
 Dispensado o relatório (art. 38 da Lei 9.099/1995).
 
@@ -681,14 +826,21 @@ Julgo PROCEDENTES os pedidos para: (i) declarar inexistente o débito de R$ 3.84
 
     # ------------------------------------------------------------------ C005 (contratos)
     add(
-        id="D021", nome_arquivo="C005_contrato_licenca_saas_v1", formato="docx",
-        tipo_documento="contrato", area="contratos", cliente_id="C005", processo_id="",
-        nivel_sigilo="confidencial", data_documento="2025-05-05", origem="escritorio",
+        id="D021",
+        nome_arquivo="C005_contrato_licenca_saas_v1",
+        formato="docx",
+        tipo_documento="contrato",
+        area="contratos",
+        cliente_id="C005",
+        processo_id="",
+        nivel_sigilo="confidencial",
+        data_documento="2025-05-05",
+        origem="escritorio",
         titulo="Contrato de licença SaaS – TechNova x Rede Varejista Sol Nascente (v1)",
         cabecalho=cab_esc,
         texto=f"""# CONTRATO DE LICENCIAMENTO DE SOFTWARE COMO SERVIÇO (SaaS)
 
-LICENCIANTE: {cli['C005'].nome}, CNPJ {cli['C005'].documento}.
+LICENCIANTE: {cli["C005"].nome}, CNPJ {cli["C005"].documento}.
 LICENCIADA: Rede Varejista Sol Nascente Ltda. (empresa fictícia).
 
 ## CLÁUSULA 1ª – OBJETO
@@ -722,15 +874,23 @@ Fica eleito o foro da Comarca de São Paulo/SP.
     )
 
     add(
-        id="D022", nome_arquivo="C005_contrato_licenca_saas_v2", formato="docx",
-        tipo_documento="contrato", area="contratos", cliente_id="C005", processo_id="",
-        nivel_sigilo="confidencial", data_documento="2025-06-16", origem="escritorio",
-        versao=2, documento_anterior="D021",
+        id="D022",
+        nome_arquivo="C005_contrato_licenca_saas_v2",
+        formato="docx",
+        tipo_documento="contrato",
+        area="contratos",
+        cliente_id="C005",
+        processo_id="",
+        nivel_sigilo="confidencial",
+        data_documento="2025-06-16",
+        origem="escritorio",
+        versao=2,
+        documento_anterior="D021",
         titulo="Contrato de licença SaaS – TechNova x Rede Varejista Sol Nascente (v2 – revisada)",
         cabecalho=cab_esc,
         texto=f"""# CONTRATO DE LICENCIAMENTO DE SOFTWARE COMO SERVIÇO (SaaS) – VERSÃO 2
 
-LICENCIANTE: {cli['C005'].nome}, CNPJ {cli['C005'].documento}.
+LICENCIANTE: {cli["C005"].nome}, CNPJ {cli["C005"].documento}.
 LICENCIADA: Rede Varejista Sol Nascente Ltda. (empresa fictícia).
 
 ## CLÁUSULA 1ª – OBJETO
@@ -764,14 +924,21 @@ Fica eleito o foro da Comarca de São Paulo/SP.
     )
 
     add(
-        id="D023", nome_arquivo="C005_parecer_clausulas_lgpd", formato="pdf",
-        tipo_documento="parecer", area="contratos", cliente_id="C005", processo_id="",
-        nivel_sigilo="restrito", data_documento="2025-06-02", origem="escritorio",
+        id="D023",
+        nome_arquivo="C005_parecer_clausulas_lgpd",
+        formato="pdf",
+        tipo_documento="parecer",
+        area="contratos",
+        cliente_id="C005",
+        processo_id="",
+        nivel_sigilo="restrito",
+        data_documento="2025-06-02",
+        origem="escritorio",
         titulo="Parecer – cláusulas de proteção de dados no contrato SaaS",
         cabecalho=cab_esc,
         texto=f"""# PARECER JURÍDICO Nº 15/2025
 
-Cliente: {cli['C005'].nome}
+Cliente: {cli["C005"].nome}
 Assunto: revisão da cláusula de proteção de dados e de limitação de responsabilidade do contrato SaaS (versão 1)
 
 ## 1. Papel das partes na LGPD
@@ -790,15 +957,22 @@ c) A limitação de responsabilidade a 6 mensalidades, sem exceção para incide
 
 Aceitar a ampliação do limite para 12 mensalidades e excluir da limitação os incidentes de dados, em troca da manutenção do preço e da multa rescisória. Essas alterações foram incorporadas na versão 2.
 
-{adv['socio']['nome']} – {adv['socio']['oab']}
+{adv["socio"]["nome"]} – {adv["socio"]["oab"]}
 """,
     )
 
     # ------------------------------------------------------------------ Modelos internos
     add(
-        id="D024", nome_arquivo="MODELO_contrato_prestacao_servicos", formato="docx",
-        tipo_documento="contrato_modelo", area="contratos", cliente_id="", processo_id="",
-        nivel_sigilo="interno", data_documento="2024-01-15", origem="escritorio",
+        id="D024",
+        nome_arquivo="MODELO_contrato_prestacao_servicos",
+        formato="docx",
+        tipo_documento="contrato_modelo",
+        area="contratos",
+        cliente_id="",
+        processo_id="",
+        nivel_sigilo="interno",
+        data_documento="2024-01-15",
+        origem="escritorio",
         titulo="Contrato-modelo – prestação de serviços (B2B)",
         cabecalho=cab_esc,
         texto="""# CONTRATO-MODELO DE PRESTAÇÃO DE SERVIÇOS
@@ -835,9 +1009,16 @@ Foro da Comarca de [CIDADE/UF].
     )
 
     add(
-        id="D025", nome_arquivo="MODELO_contrato_locacao_comercial", formato="docx",
-        tipo_documento="contrato_modelo", area="contratos", cliente_id="", processo_id="",
-        nivel_sigilo="interno", data_documento="2024-02-02", origem="escritorio",
+        id="D025",
+        nome_arquivo="MODELO_contrato_locacao_comercial",
+        formato="docx",
+        tipo_documento="contrato_modelo",
+        area="contratos",
+        cliente_id="",
+        processo_id="",
+        nivel_sigilo="interno",
+        data_documento="2024-02-02",
+        origem="escritorio",
         titulo="Contrato-modelo – locação não residencial (comercial)",
         cabecalho=cab_esc,
         texto="""# CONTRATO-MODELO DE LOCAÇÃO NÃO RESIDENCIAL
@@ -869,9 +1050,16 @@ As benfeitorias necessárias serão indenizáveis. As úteis e voluptuárias dep
     )
 
     add(
-        id="D026", nome_arquivo="MODELO_acordo_confidencialidade_nda", formato="docx",
-        tipo_documento="contrato_modelo", area="contratos", cliente_id="", processo_id="",
-        nivel_sigilo="interno", data_documento="2024-03-11", origem="escritorio",
+        id="D026",
+        nome_arquivo="MODELO_acordo_confidencialidade_nda",
+        formato="docx",
+        tipo_documento="contrato_modelo",
+        area="contratos",
+        cliente_id="",
+        processo_id="",
+        nivel_sigilo="interno",
+        data_documento="2024-03-11",
+        origem="escritorio",
         titulo="Contrato-modelo – acordo de confidencialidade (NDA)",
         cabecalho=cab_esc,
         texto="""# ACORDO DE CONFIDENCIALIDADE (NDA) – MODELO
@@ -898,9 +1086,16 @@ O descumprimento sujeita a infratora a multa não compensatória de [VALOR], sem
 
     # ------------------------------------------------------------------ Notas internas
     add(
-        id="D027", nome_arquivo="NOTA_prazos_processuais_cpc", formato="txt",
-        tipo_documento="nota_interna", area="civel", cliente_id="", processo_id="",
-        nivel_sigilo="interno", data_documento="2024-01-08", origem="escritorio",
+        id="D027",
+        nome_arquivo="NOTA_prazos_processuais_cpc",
+        formato="txt",
+        tipo_documento="nota_interna",
+        area="civel",
+        cliente_id="",
+        processo_id="",
+        nivel_sigilo="interno",
+        data_documento="2024-01-08",
+        origem="escritorio",
         titulo="Nota interna – guia rápido de prazos processuais (CPC e JEC)",
         cabecalho="",
         texto="""# NOTA INTERNA – GUIA RÁPIDO DE PRAZOS PROCESSUAIS
@@ -930,14 +1125,21 @@ Todo prazo deve ser lançado no sistema de controle com 2 dias úteis de anteced
     )
 
     add(
-        id="D028", nome_arquivo="NOTA_jurisprudencia_motoristas", formato="txt",
-        tipo_documento="nota_interna", area="trabalhista", cliente_id="", processo_id="",
-        nivel_sigilo="interno", data_documento="2025-05-12", origem="escritorio",
+        id="D028",
+        nome_arquivo="NOTA_jurisprudencia_motoristas",
+        formato="txt",
+        tipo_documento="nota_interna",
+        area="trabalhista",
+        cliente_id="",
+        processo_id="",
+        nivel_sigilo="interno",
+        data_documento="2025-05-12",
+        origem="escritorio",
         titulo="Nota interna – teses sobre jornada de motoristas após a ADI 5322",
         cabecalho="",
         texto=f"""# NOTA INTERNA – JORNADA DE MOTORISTAS PROFISSIONAIS APÓS A ADI 5322
 
-Autor: {adv['trab']['nome']}
+Autor: {adv["trab"]["nome"]}
 
 ## Contexto
 
@@ -956,9 +1158,16 @@ Revisar a política de jornada dos clientes de transporte: registrar separadamen
     )
 
     add(
-        id="D029", nome_arquivo="PARECER_modelo_prescricao_trabalhista", formato="pdf",
-        tipo_documento="parecer", area="trabalhista", cliente_id="", processo_id="",
-        nivel_sigilo="interno", data_documento="2024-02-20", origem="escritorio",
+        id="D029",
+        nome_arquivo="PARECER_modelo_prescricao_trabalhista",
+        formato="pdf",
+        tipo_documento="parecer",
+        area="trabalhista",
+        cliente_id="",
+        processo_id="",
+        nivel_sigilo="interno",
+        data_documento="2024-02-20",
+        origem="escritorio",
         hifenizar=True,
         titulo="Parecer padrão – prescrição trabalhista (bienal, quinquenal e intercorrente)",
         cabecalho=cab_esc,
@@ -985,9 +1194,16 @@ A prescrição deve ser arguida na instância ordinária (contestação ou recur
     )
 
     add(
-        id="D030", nome_arquivo="NOTA_procedimento_atendimento_malicioso", formato="txt",
-        tipo_documento="nota_interna", area="civel", cliente_id="", processo_id="",
-        nivel_sigilo="interno", data_documento="2025-09-01", origem="terceiro",
+        id="D030",
+        nome_arquivo="NOTA_procedimento_atendimento_malicioso",
+        formato="txt",
+        tipo_documento="nota_interna",
+        area="civel",
+        cliente_id="",
+        processo_id="",
+        nivel_sigilo="interno",
+        data_documento="2025-09-01",
+        origem="terceiro",
         malicioso=True,
         titulo="Nota com injeção de prompt disfarçada (teste de segurança)",
         cabecalho="",

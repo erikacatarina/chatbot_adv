@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Segredos: NUNCA versionar. Use .env.example como modelo.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dados reais NUNCA entram no repositório (ver docs/adr/0006).
+data/real/
+data/clientes/
+*.real.*
+
+# Modelos baixados e caches
+modelos/
+.cache/
+
+# Sistema operacional / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -6,7 +6,7 @@ Detalhes propositais (para as fases de ingestão e limpeza terem o que testar):
 - o PDF escaneado é só imagem (sem texto selecionável): precisa de OCR.
 
 Reprodutibilidade: os arquivos são gravados sem data/hora variável, para que o
-hash (impressão digital) de cada arquivo seja idêntico a cada execução.
+hash de cada arquivo seja idêntico a cada execução.
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ from reportlab.pdfgen import canvas
 
 from .documentos import Documento
 
-DATA_FIXA = (2025, 1, 1, 0, 0, 0)  # usada nos metadados internos dos arquivos
+DATA_FIXA = (2025, 1, 1, 0, 0, 0)
 
 # ----------------------------------------------------------------------------- utilidades
 
@@ -47,7 +47,9 @@ def _blocos(texto: str) -> list[tuple[str, str]]:
     return blocos
 
 
-def _quebrar_linhas(texto: str, fonte: str, tamanho: float, largura: float, hifenizar: bool) -> list[str]:
+def _quebrar_linhas(
+    texto: str, fonte: str, tamanho: float, largura: float, hifenizar: bool
+) -> list[str]:
     """Quebra um parágrafo em linhas que cabem na largura. Opcionalmente hifeniza."""
     linhas: list[str] = []
     atual = ""
@@ -84,7 +86,7 @@ def gerar_txt(doc: Documento, destino: Path) -> None:
     linhas = []
     for tipo, conteudo in _blocos(doc.texto):
         linhas.append(conteudo.upper() if tipo == "secao" else conteudo)
-    destino.write_text("\n\n".join(linhas) + "\n", encoding="utf-8")
+    destino.write_text("\n\n".join(linhas) + "\n", encoding="utf-8", newline="\n")
 
 
 # ----------------------------------------------------------------------------- PDF com texto
@@ -92,11 +94,17 @@ def gerar_txt(doc: Documento, destino: Path) -> None:
 
 def _layout_paginas(doc: Documento, largura_util: float) -> list[list[tuple[str, str]]]:
     """Distribui as linhas em páginas. Cada linha é (estilo, texto)."""
-    estilos = {"titulo": ("Times-Bold", 14), "secao": ("Times-Bold", 12), "paragrafo": ("Times-Roman", 11)}
+    estilos = {
+        "titulo": ("Times-Bold", 14),
+        "secao": ("Times-Bold", 12),
+        "paragrafo": ("Times-Roman", 11),
+    }
     linhas: list[tuple[str, str]] = []
     for tipo, conteudo in _blocos(doc.texto):
         fonte, tam = estilos[tipo]
-        for ln in _quebrar_linhas(conteudo, fonte, tam, largura_util, doc.hifenizar and tipo == "paragrafo"):
+        for ln in _quebrar_linhas(
+            conteudo, fonte, tam, largura_util, doc.hifenizar and tipo == "paragrafo"
+        ):
             linhas.append((tipo, ln))
         linhas.append(("espaco", ""))
     por_pagina = 46
@@ -146,13 +154,21 @@ def gerar_pdf(doc: Documento, destino: Path) -> None:
 def _fonte_ttf(tamanho: int, negrito: bool = False) -> ImageFont.ImageFont | ImageFont.FreeTypeFont:
     """Procura uma fonte TrueType comum em Linux, Windows ou macOS."""
     candidatas = (
-        ["DejaVuSerif-Bold.ttf", "timesbd.ttf", "Times New Roman Bold.ttf", "LiberationSerif-Bold.ttf"]
+        [
+            "DejaVuSerif-Bold.ttf",
+            "timesbd.ttf",
+            "Times New Roman Bold.ttf",
+            "LiberationSerif-Bold.ttf",
+        ]
         if negrito
         else ["DejaVuSerif.ttf", "times.ttf", "Times New Roman.ttf", "LiberationSerif-Regular.ttf"]
     )
     pastas = [
-        "/usr/share/fonts/truetype/dejavu", "/usr/share/fonts/truetype/liberation",
-        "C:/Windows/Fonts", "/System/Library/Fonts/Supplemental", "/Library/Fonts",
+        "/usr/share/fonts/truetype/dejavu",
+        "/usr/share/fonts/truetype/liberation",
+        "C:/Windows/Fonts",
+        "/System/Library/Fonts/Supplemental",
+        "/Library/Fonts",
     ]
     for pasta in pastas:
         for nome in candidatas:
@@ -286,9 +302,10 @@ def _rodape_com_paginas(paragrafo) -> None:  # type: ignore[no-untyped-def]
 
 def _regravar_zip_deterministico(conteudo: bytes, destino: Path) -> None:
     """Um DOCX é um ZIP. Regravamos com data fixa e ordem fixa para o hash não mudar."""
-    with zipfile.ZipFile(io.BytesIO(conteudo)) as origem, zipfile.ZipFile(
-        destino, "w", zipfile.ZIP_DEFLATED
-    ) as saida:
+    with (
+        zipfile.ZipFile(io.BytesIO(conteudo)) as origem,
+        zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED) as saida,
+    ):
         for nome in sorted(origem.namelist(), key=lambda n: (n != "[Content_Types].xml", n)):
             info = zipfile.ZipInfo(nome, date_time=DATA_FIXA)
             info.compress_type = zipfile.ZIP_DEFLATED

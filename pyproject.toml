@@ -2,11 +2,64 @@
 name = "assistente-juridico-rag"
 version = "0.1.0"
 description = "Assistente de pesquisa interno com RAG para escritório de advocacia"
+readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "alembic>=1.13",
+    # As dependências do sistema (FastAPI, SQLAlchemy, pgvector...) entram nas fases seguintes.
+    "pgvector>=0.3",
+    "psycopg[binary]>=3.2",
+    "python-dotenv>=1.0",
+    "sqlalchemy>=2.0",
+]
+
+[dependency-groups]
+# Ferramentas usadas só por quem desenvolve (não vão para produção).
+dev = [
+    "mypy>=1.10",
+    "pytest>=8.0",
+    "ruff>=0.5",
+    "testcontainers[postgres]>=4.8",
+]
+# Geração dos dados fictícios e download da legislação.
+dados = [
     "beautifulsoup4>=4.12",
     "pillow>=10.1",
     "python-docx>=1.1",
     "reportlab>=4.0",
     "requests>=2.31",
 ]
+
+[tool.uv]
+default-groups = ["dev", "dados"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/assistente_juridico"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "integracao: precisa de PostgreSQL real (Docker ou TESTE_DATABASE_URL_ADMIN)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/F: erros básicos; I: ordem dos imports; UP: sintaxe moderna; B: armadilhas comuns
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
+
+[tool.ruff.lint.per-file-ignores]
+# Arquivo de conteúdo (prosa jurídica): linhas longas são texto, não código.
+"scripts/dados_ficticios/documentos.py" = ["E501"]

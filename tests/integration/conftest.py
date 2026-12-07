@@ -51,8 +51,7 @@ def url_servidor() -> Iterator[str]:
         yield url
         return
     try:
-        from testcontainers.postgres import PostgresContainer
-
+        from testcontainers.community.postgres import PostgresContainer
         container = PostgresContainer(IMAGEM, driver="psycopg")
         container.start()
     except Exception as erro:  # Docker ausente/desligado

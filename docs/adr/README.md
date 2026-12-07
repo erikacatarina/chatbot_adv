@@ -18,6 +18,7 @@ Regras:
 | [0005](0005-idioma-e-convencoes.md) | Código e documentação em português | Aceito |
 | [0006](0006-dados-no-repositorio.md) | Dados fictícios e legislação versionados no Git | Aceito |
 | [0007](0007-modelo-de-acesso.md) | Acesso = vínculo com cliente/processo + perfil × sigilo | Aceito |
+| [0008](0008-ingestao.md) | Ingestão: pypdf, OCR com Tesseract, texto por página no banco | Aceito |
 
 ## Modelo para novos ADRs
 

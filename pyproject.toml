@@ -9,6 +9,8 @@ dependencies = [
     # As dependências do sistema (FastAPI, SQLAlchemy, pgvector...) entram nas fases seguintes.
     "pgvector>=0.3",
     "psycopg[binary]>=3.2",
+    "pypdf>=7.3.1",
+    "python-docx>=1.2.0",
     "python-dotenv>=1.0",
     "sqlalchemy>=2.0",
 ]
@@ -25,7 +27,6 @@ dev = [
 dados = [
     "beautifulsoup4>=4.12",
     "pillow>=10.1",
-    "python-docx>=1.1",
     "reportlab>=4.0",
     "requests>=2.31",
 ]

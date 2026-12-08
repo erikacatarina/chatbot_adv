@@ -8,8 +8,10 @@ dependencies = [
     "alembic>=1.13",
     # As dependências do sistema (FastAPI, SQLAlchemy, pgvector...) entram nas fases seguintes.
     "pgvector>=0.3",
+    "pillow>=13.0.0",
     "psycopg[binary]>=3.2",
     "pypdf>=7.3.1",
+    "pytesseract>=0.3.13",
     "python-docx>=1.2.0",
     "python-dotenv>=1.0",
     "sqlalchemy>=2.0",
@@ -26,7 +28,6 @@ dev = [
 # Geração dos dados fictícios e download da legislação.
 dados = [
     "beautifulsoup4>=4.12",
-    "pillow>=10.1",
     "reportlab>=4.0",
     "requests>=2.31",
 ]
@@ -64,3 +65,8 @@ files = ["src"]
 [tool.ruff.lint.per-file-ignores]
 # Arquivo de conteúdo (prosa jurídica): linhas longas são texto, não código.
 "scripts/dados_ficticios/documentos.py" = ["E501"]
+
+[[tool.mypy.overrides]]
+# O pytesseract não traz anotações de tipo: o mypy aceita a biblioteca sem conferir os tipos dela.
+module = ["pytesseract", "pytesseract.*"]
+ignore_missing_imports = true

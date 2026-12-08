@@ -7,7 +7,8 @@ from pathlib import Path
 from docx import Document
 from pypdf import PdfReader
 
-from assistente_juridico.ingestao.tipos import Leitor, MetodoExtracao, Pagina
+from assistente_juridico.ingestao.ocr import ocr_da_pagina, tesseract_disponivel
+from assistente_juridico.ingestao.tipos import Leitor, Pagina
 
 
 class FormatoNaoSuportadoError(ValueError):
@@ -37,14 +38,18 @@ class LeitorDocx:
 
 
 class LeitorPdf:
-    """Lê o texto de cada página. Página sem texto é, provavelmente, uma página escaneada."""
+    """Lê o texto de cada página. Página sem texto é escaneada: vai para o OCR, se houver."""
 
     def ler(self, caminho: Path) -> list[Pagina]:
         paginas: list[Pagina] = []
         for numero, pagina in enumerate(PdfReader(caminho).pages, start=1):
             texto = pagina.extract_text() or ""
-            metodo: MetodoExtracao = "texto" if texto.strip() else "sem_texto"
-            paginas.append(Pagina(numero=numero, texto=texto, metodo=metodo))
+            if texto.strip():
+                paginas.append(Pagina(numero=numero, texto=texto, metodo="texto"))
+            elif tesseract_disponivel():
+                paginas.append(Pagina(numero=numero, texto=ocr_da_pagina(pagina), metodo="ocr"))
+            else:
+                paginas.append(Pagina(numero=numero, texto="", metodo="sem_texto"))
         return paginas
 
 

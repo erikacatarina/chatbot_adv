@@ -5,7 +5,9 @@ from pathlib import Path
 
 import pytest
 
+from assistente_juridico.ingestao import leitores
 from assistente_juridico.ingestao.leitores import FormatoNaoSuportadoError, ler_documento
+from assistente_juridico.ingestao.ocr import tesseract_disponivel
 
 PASTA = Path("data/sample")
 
@@ -37,7 +39,9 @@ def test_pdf_com_texto_devolve_uma_pagina_por_pagina_do_arquivo() -> None:
     assert all(p.metodo == "texto" for p in paginas)
 
 
-def test_pdf_escaneado_fica_sem_texto_ate_o_ocr() -> None:
+def test_pdf_escaneado_sem_tesseract_fica_sem_texto(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Simula um computador sem o Tesseract, para este teste valer em qualquer máquina.
+    monkeypatch.setattr(leitores, "tesseract_disponivel", lambda: False)
     paginas = ler_documento(PASTA / "documentos/D003_P001_sentenca_procedente.pdf")
     assert paginas
     assert all(p.metodo == "sem_texto" and p.texto.strip() == "" for p in paginas)
@@ -55,6 +59,7 @@ def test_todos_os_documentos_ficticios_sao_lidos(linha: dict[str, str]) -> None:
     paginas = ler_documento(PASTA / linha["arquivo"])
     assert paginas, "todo documento tem pelo menos uma página"
     if linha["formato"] == "pdf_escaneado":
-        assert all(p.metodo == "sem_texto" for p in paginas)
+        esperado = "ocr" if tesseract_disponivel() else "sem_texto"
+        assert all(p.metodo == esperado for p in paginas)
     else:
         assert all(p.metodo == "texto" and p.texto.strip() for p in paginas)

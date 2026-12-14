@@ -12,7 +12,7 @@ Por que é seguro usar estes textos?
 - Leis não são protegidas por direito autoral (Lei 9.610/1998, art. 8º, IV).
 - Não contêm dados pessoais de clientes.
 
-Atenção: a lei muda com o tempo. Por isso o manifesto registra a data do download
+Atenção!: a lei muda com o tempo. Por isso o manifesto registra a data do download
 e o hash. Se o hash mudar entre dois downloads, o texto da lei foi atualizado e a
 base precisa ser reindexada.
 """
@@ -112,13 +112,26 @@ def baixar_html(urls: list[str], tentativas: int = 3) -> tuple[str, bytes]:
     raise RuntimeError(f"Falha ao baixar {urls}: {ultimo_erro}")
 
 
+def decodificar(html: bytes) -> str:
+    """Transforma os bytes da página em texto, sem deixar a biblioteca adivinhar a codificação.
+
+    O Planalto publica páginas em UTF-8 ou em windows-1252 (a codificação antiga do Windows).
+    Quando o BeautifulSoup adivinhava, escolhia a da Europa Central (windows-1250) e "não"
+    virava "năo". Por isso a decisão é explícita: tenta UTF-8; se não der, usa windows-1252.
+    """
+    try:
+        return html.decode("utf-8")
+    except UnicodeDecodeError:
+        return html.decode("cp1252", errors="replace")
+
+
 def html_para_texto(html: bytes) -> str:
     """Converte o HTML do Planalto em texto limpo, removendo dispositivos revogados.
 
     No Planalto, texto revogado ou com redação antiga aparece riscado
     (<strike>, <s> ou <del>). Ele é removido para o chatbot não citar norma revogada.
     """
-    sopa = BeautifulSoup(html, "html.parser")  # o BeautifulSoup detecta a codificação da página
+    sopa = BeautifulSoup(decodificar(html), "html.parser")  # o BeautifulSoup detecta a codificação da página
     for tag in sopa(["strike", "s", "del", "script", "style", "head"]):
         tag.decompose()
     texto = sopa.get_text("\n")
@@ -149,7 +162,7 @@ def main(siglas: list[str]) -> None:
             continue
         texto = html_para_texto(html)
         destino = SAIDA / f"{sigla}.txt"
-        destino.write_text(texto, encoding="utf-8")
+        destino.write_text(texto, encoding="utf-8", newline="\n")
         manifesto[sigla] = {
             "sigla": sigla,
             "nome": nome,

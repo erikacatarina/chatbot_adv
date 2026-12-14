@@ -131,7 +131,7 @@ def html_para_texto(html: bytes) -> str:
     No Planalto, texto revogado ou com redação antiga aparece riscado
     (<strike>, <s> ou <del>). Ele é removido para o chatbot não citar norma revogada.
     """
-    sopa = BeautifulSoup(decodificar(html), "html.parser")  # o BeautifulSoup detecta a codificação da página
+    sopa = BeautifulSoup(decodificar(html), "html.parser")
     for tag in sopa(["strike", "s", "del", "script", "style", "head"]):
         tag.decompose()
     texto = sopa.get_text("\n")

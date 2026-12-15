@@ -31,9 +31,22 @@ dados = [
     "reportlab>=4.0",
     "requests>=2.31",
 ]
+experimento = [
+    "pt-core-news-lg",
+    "pt-core-news-md",
+    "spacy>=3.8,<3.9",
+]
+bert = [
+    "torch>=2.15.0",
+    "transformers>=5.27.1",
+]
 
 [tool.uv]
 default-groups = ["dev", "dados"]
+
+[tool.uv.sources]
+pt-core-news-md = { url = "https://github.com/explosion/spacy-models/releases/download/pt_core_news_md-3.8.0/pt_core_news_md-3.8.0-py3-none-any.whl" }
+pt-core-news-lg = { url = "https://github.com/explosion/spacy-models/releases/download/pt_core_news_lg-3.8.0/pt_core_news_lg-3.8.0-py3-none-any.whl" }
 
 [build-system]
 requires = ["hatchling"]

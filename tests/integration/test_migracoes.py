@@ -81,9 +81,7 @@ def test_dados_de_referencia_carregados(banco_migrado: BancoTeste) -> None:
     with banco_migrado.motor().connect() as c:
         regras = set(c.execute(text("SELECT perfil, nivel_sigilo FROM assistente.regras_sigilo")))
     assert ("estagiario", "interno") in regras
-    assert ("estagiario", "confidencial") not in regras, (
-        "ADR-0007: estagiário nunca vê confidencial"
-    )
+    assert ("estagiario", "confidencial") not in regras, "ADR-07: estagiário nunca vê confidencial"
     assert len(regras) == 7
 
 

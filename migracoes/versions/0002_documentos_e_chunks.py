@@ -22,7 +22,7 @@ depends_on: str | Sequence[str] | None = None
 S = "assistente"
 AGORA = sa.text("now()")
 TZ = sa.DateTime(timezone=True)
-DIMENSAO_EMBEDDING = 1024  # BAAI/bge-m3 (ADR-0004)
+DIMENSAO_EMBEDDING = 1024  # BAAI/bge-m3 (ADR-04)
 
 
 def upgrade() -> None:

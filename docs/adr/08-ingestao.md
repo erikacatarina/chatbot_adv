@@ -1,4 +1,4 @@
-# ADR-0008: Ingestão – pypdf, OCR com Tesseract e texto por página no banco
+# ADR-08: Ingestão – pypdf, OCR com Tesseract e texto por página no banco
 
 - Status: Aceito
 - Data: 2026-12-07
@@ -11,7 +11,7 @@ página de origem (é isso que permite citar "documento, página").
 
 Restrições: tudo roda localmente (os documentos não saem do ambiente), as ferramentas precisam
 ter licença que permita uso comercial e o processo precisa ser repetível: ler o mesmo arquivo
-duas vezes não pode duplicar nada (idempotência pelo SHA-256, ADR-0006 e Fase 1).
+duas vezes não pode duplicar nada (idempotência pelo SHA-256, ADR-06 e Fase 1).
 
 ## Opções consideradas
 

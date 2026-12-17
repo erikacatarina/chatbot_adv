@@ -1,6 +1,6 @@
 # Modelo de dados
 
-Tudo fica num único PostgreSQL com pgvector ([ADR-0001](adr/0001-banco-de-dados.md)), dentro do
+Tudo fica num único PostgreSQL com pgvector ([ADR-01](adr/01-banco-de-dados.md)), dentro do
 esquema `assistente`. As tabelas são criadas **somente** pelas migrações em
 `migracoes/versions/`. Os modelos Python em `src/assistente_juridico/banco/modelos.py` descrevem as
 mesmas tabelas, e um teste automático garante que os dois nunca divergem.
@@ -95,7 +95,7 @@ outra tabela); **UK** = valor único.
 Listas pequenas e estáveis, preenchidas pela própria migração. Ficam em tabela, e não fixas no
 código, para que regras de acesso sejam **dados versionados e auditáveis**. A aplicação só tem
 permissão de **ler** essas tabelas: mudar quem vê o quê exige uma nova migração, revisada.
-`regras_sigilo` traduz a matriz perfil × sigilo do [ADR-0007](adr/0007-modelo-de-acesso.md).
+`regras_sigilo` traduz a matriz perfil × sigilo do [ADR-07](adr/07-modelo-de-acesso.md).
 
 ### `clientes`
 

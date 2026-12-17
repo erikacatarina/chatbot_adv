@@ -8,7 +8,7 @@ from assistente_juridico.ingestao.leitores import ler_documento
 from assistente_juridico.ingestao.ocr import tesseract_disponivel
 
 pytestmark = pytest.mark.skipif(
-    not tesseract_disponivel(), reason="Tesseract com português não instalado (ADR-0008)"
+    not tesseract_disponivel(), reason="Tesseract com português não instalado (ADR-08)"
 )
 
 PASTA = Path("data/sample/documentos")

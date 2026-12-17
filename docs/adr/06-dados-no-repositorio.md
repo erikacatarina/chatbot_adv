@@ -1,4 +1,4 @@
-# ADR-0006: Dados fictícios e legislação versionados no Git
+# ADR-06: Dados fictícios e legislação versionados no Git
 
 - Status: Aceito
 - Data: 2026-11-18

@@ -107,7 +107,7 @@ def upgrade() -> None:
     )
     op.bulk_insert(
         regras,
-        [  # ADR-0007
+        [  # ADR-07
             {"perfil": "socio", "nivel_sigilo": "interno"},
             {"perfil": "socio", "nivel_sigilo": "restrito"},
             {"perfil": "socio", "nivel_sigilo": "confidencial"},

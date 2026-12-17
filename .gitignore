@@ -18,7 +18,7 @@ build/
 *.pem
 *.key
 
-# Dados reais NUNCA entram no repositório (ver docs/adr/0006).
+# Dados reais NUNCA entram no repositório (ver docs/adr/06).
 data/real/
 data/clientes/
 *.real.*

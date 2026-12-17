@@ -1,4 +1,4 @@
-# ADR-0005: Código e documentação em português
+# ADR-05: Código e documentação em português
 
 - Status: Aceito
 - Data: 2026-11-18

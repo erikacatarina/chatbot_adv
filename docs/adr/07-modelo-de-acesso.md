@@ -1,4 +1,4 @@
-# ADR-0007: Modelo de acesso – vínculo com cliente/processo + perfil × sigilo
+# ADR-07: Modelo de acesso – vínculo com cliente/processo + perfil × sigilo
 
 - Status: Aceito (a regra é aplicada na consulta de busca na Fase 4)
 - Data: 2026-11-21
@@ -49,7 +49,7 @@ que tem `revogada_em` nulo.
 
 ## Consequências
 
-- (+) Três condições, todas em SQL, aplicadas na mesma consulta da busca (ADR-0001).
+- (+) Três condições, todas em SQL, aplicadas na mesma consulta da busca (ADR-01).
 - (+) Cada condição tem teste próprio (Fase 4), incluindo o teste "estagiário nunca vê
   confidencial" e "pergunta citando o nome de outro cliente não vaza nada".
 - (−) Para o advogado ver um documento confidencial do processo, alguém precisa cadastrá-lo na

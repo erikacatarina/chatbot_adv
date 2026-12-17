@@ -1,4 +1,4 @@
-# ADR-0003: Chunking por estrutura do documento, com limite de tamanho
+# ADR-03: Chunking por estrutura do documento, com limite de tamanho
 
 - Status: **Proposto** (confirmar com medição na Fase 3)
 - Data: 2026-11-18

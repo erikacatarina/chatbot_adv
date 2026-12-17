@@ -1,4 +1,4 @@
-# ADR-0004: BAAI/bge-m3 como modelo de embeddings, rodando localmente
+# ADR-04: BAAI/bge-m3 como modelo de embeddings, rodando localmente
 
 - Status: Aceito
 - Data: 2026-11-18

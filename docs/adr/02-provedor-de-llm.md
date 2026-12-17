@@ -1,4 +1,4 @@
-# ADR-0002: Camada de LLM própria; Ollama local no desenvolvimento
+# ADR-02: Camada de LLM própria; Ollama local no desenvolvimento
 
 - Status: Aceito para desenvolvimento. **Produção: pendente** (depende do servidor e do orçamento)
 - Data: 2026-11-18

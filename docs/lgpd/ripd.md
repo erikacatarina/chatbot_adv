@@ -100,7 +100,7 @@ Escala: Probabilidade (P) e Impacto (I) de 1 (baixo) a 3 (alto). Risco = P × I.
 |---|---|---|
 | M1 | Filtro de permissão no SQL da busca; teste de segurança obrigatório no CI | 4 |
 | M2 | Perfis (sócio, advogado, estagiário) e níveis de sigilo (interno, restrito, confidencial) | 1, 4 |
-| M3 | Provedor externo só com contrato de não retenção e não treinamento, ou modelo local | ADR-0002 |
+| M3 | Provedor externo só com contrato de não retenção e não treinamento, ou modelo local | ADR-02 |
 | M4 | Pseudonimização antes de enviar ao LLM externo | 2, 5 |
 | M5 | Prompt que restringe a resposta aos trechos fornecidos, com trechos delimitados como dados | 5 |
 | M6 | Validação automática das citações e aviso fixo de que a resposta não substitui a análise do advogado | 5, 7 |

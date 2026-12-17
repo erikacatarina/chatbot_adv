@@ -44,7 +44,7 @@ from sqlalchemy.dialects.postgresql import JSONB, TSVECTOR
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 ESQUEMA = "assistente"
-DIMENSAO_EMBEDDING = 1024  # BAAI/bge-m3 (ADR-0004). Trocar de modelo pode exigir migração.
+DIMENSAO_EMBEDDING = 1024  # BAAI/bge-m3 (ADR-04). Trocar de modelo pode exigir migração.
 
 # Convenção de nomes para restrições: assim toda migração gera os mesmos nomes
 # (ex.: "fk_documentos_cliente_id_clientes"), o que facilita alterar ou remover depois.
@@ -96,7 +96,7 @@ class NivelSigilo(Base):
 
 
 class RegraSigilo(Base):
-    """Quais perfis podem ver quais níveis de sigilo (ADR-0007)."""
+    """Quais perfis podem ver quais níveis de sigilo (ADR-07)."""
 
     __tablename__ = "regras_sigilo"
     perfil: Mapped[str] = mapped_column(ForeignKey("perfis.codigo"), primary_key=True)

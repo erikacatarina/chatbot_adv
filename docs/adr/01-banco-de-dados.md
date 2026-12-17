@@ -1,4 +1,4 @@
-# ADR-0001: PostgreSQL + pgvector como banco único
+# ADR-01: PostgreSQL + pgvector como banco único
 
 - Status: Aceito
 - Data: 2026-11-18

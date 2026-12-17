@@ -4,7 +4,7 @@ O sistema tem dois fluxos:
 1. **Ingestão e indexação (offline):** prepara os documentos para a busca.
 2. **Consulta (online):** responde às perguntas dos advogados.
 
-Os dois se encontram num único banco PostgreSQL com pgvector ([ADR-0001](adr/0001-banco-de-dados.md)).
+Os dois se encontram num único banco PostgreSQL com pgvector ([ADR-01](adr/01-banco-de-dados.md)).
 
 ## Visão geral
 
@@ -77,9 +77,9 @@ sequenceDiagram
 | Componente | Pasta | Responsabilidade | Fase |
 |---|---|---|---|
 | Ingestão | `src/assistente_juridico/ingestao/` | Ler arquivos, limpar, detectar dados pessoais, garantir idempotência pelo hash | 2 |
-| Indexação | `src/assistente_juridico/indexacao/` | Chunking ([ADR-0003](adr/0003-estrategia-de-chunking.md)) e embeddings ([ADR-0004](adr/0004-modelo-de-embeddings.md)) | 3 |
+| Indexação | `src/assistente_juridico/indexacao/` | Chunking ([ADR-03](adr/03-estrategia-de-chunking.md)) e embeddings ([ADR-04](adr/04-modelo-de-embeddings.md)) | 3 |
 | Recuperação | `src/assistente_juridico/recuperacao/` | Busca híbrida com filtro de permissão no SQL | 4 |
-| Geração | `src/assistente_juridico/geracao/` | Prompt versionado, interface `ProvedorLLM` ([ADR-0002](adr/0002-provedor-de-llm.md)), validação de citações | 5 |
+| Geração | `src/assistente_juridico/geracao/` | Prompt versionado, interface `ProvedorLLM` ([ADR-02](adr/02-provedor-de-llm.md)), validação de citações | 5 |
 | API | `src/assistente_juridico/api/` | Endpoints, autenticação, autorização, auditoria | 6 |
 | Segurança | `src/assistente_juridico/seguranca/` | Regras de acesso e pseudonimização, compartilhadas pelos módulos | 2, 4, 6 |
 | Front-end | `frontend/` | Interface; fala **só** com a API, nunca com o banco | 7 |

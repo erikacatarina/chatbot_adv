@@ -33,7 +33,7 @@ AREAS = ["civel", "trabalhista", "tributario", "contratos"]
 class Cliente:
     id: str
     nome: str
-    tipo: str 
+    tipo: str
     documento: str  # CNPJ ou CPF fictício
     areas: list[str]
     extras: dict[str, str] = field(default_factory=dict)

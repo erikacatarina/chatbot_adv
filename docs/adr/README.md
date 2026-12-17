@@ -20,6 +20,7 @@ Regras:
 | [07](07-modelo-de-acesso.md) | Acesso = vínculo com cliente/processo + perfil × sigilo | Aceito |
 | [08](08-ingestao.md) | Ingestão: pypdf, OCR com Tesseract, texto por página no banco | Aceito |
 | [09](09-dados-pessoais.md) | Dados pessoais: detecção, pseudonimização e nomes | Aceito |
+| [10](10-modelo-de-nomes.md) | Detector de nomes: spaCy lg, lista do cadastro e filtro de forma | Aceito |
 
 ## Modelo para novos ADRs
 
